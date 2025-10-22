@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Evidence jízd</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 20px auto;
+      padding: 20px;
+      background: #f5f5f5;
+      border-radius: 12px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+    }
+    input {
+      width: 100%;
+      padding: 8px;
+      margin-top: 5px;
+      box-sizing: border-box;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px;
+      width: 100%;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    table {
+      width: 100%;
+      margin-top: 20px;
+      border-collapse: collapse;
+    }
+    th, td {
+      padding: 8px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+    th {
+      background-color: #eee;
+    }
+  </style>
+</head>
+<body>
+  <h1>Evidence jízd</h1>
+  <label for="odkud">Odkud:</label>
+  <input type="text" id="odkud" placeholder="Zadej odkud">
+
+  <label for="kam">Kam:</label>
+  <input type="text" id="kam" placeholder="Zadej kam">
+
+  <button onclick="ulozitJizdu()">Uložit jízdu</button>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Datum a čas</th>
+        <th>Odkud</th>
+        <th>Kam</th>
+      </tr>
+    </thead>
+    <tbody id="seznamJizd"></tbody>
+  </table>
+
+  <script>
+    const seznamJizd = document.getElementById('seznamJizd');
+
+    function nactiJizdy() {
+      const jizdy = JSON.parse(localStorage.getItem('jizdy') || '[]');
+      seznamJizd.innerHTML = '';
+      jizdy.forEach(jizda => {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${jizda.cas}</td><td>${jizda.odkud}</td><td>${jizda.kam}</td>`;
+        seznamJizd.appendChild(tr);
+      });
+    }
+
+    function ulozitJizdu() {
+      const odkud = document.getElementById('odkud').value.trim();
+      const kam = document.getElementById('kam').value.trim();
+
+      if (!odkud || !kam) {
+        alert('Vyplň obě pole.');
+        return;
+      }
+
+      const cas = new Date().toLocaleString();
+      const novaJizda = { odkud, kam, cas };
+      const jizdy = JSON.parse(localStorage.getItem('jizdy') || '[]');
+      jizdy.push(novaJizda);
+      localStorage.setItem('jizdy', JSON.stringify(jizdy));
+
+      document.getElementById('odkud').value = '';
+      document.getElementById('kam').value = '';
+
+      nactiJizdy();
+    }
+
+    window.onload = nactiJizdy;
+  </script>
+</body>
+</html>
